@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0F2E22">
+<title>محول الليرة السورية — ضياء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Tajawal:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F2E22;
+    --ink-deep:#081A13;
+    --parchment:#F3ECD9;
+    --parchment-dim:#E7DEC3;
+    --brass:#B3891F;
+    --brass-bright:#D9AE3F;
+    --oxblood:#7A2430;
+    --text:#211C10;
+    --text-muted:#7A6E4C;
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{height:100%;}
+
+  body{
+    margin:0;
+    min-height:100dvh;
+    background:
+      radial-gradient(ellipse at 50% -10%, #163A2B 0%, var(--ink) 55%, var(--ink-deep) 100%);
+    background-attachment:fixed;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+    font-family:'Tajawal', sans-serif;
+    color:var(--text);
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.35;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(217,174,63,0.06) 0 2px, transparent 2px 26px),
+      repeating-linear-gradient(25deg, rgba(217,174,63,0.05) 0 2px, transparent 2px 26px);
+  }
+
+  .note-card{
+    position:relative;
+    width:100%;
+    max-width:400px;
+    background:var(--parchment);
+    border-radius:var(--radius);
+    padding:26px 22px 20px;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.55),
+      0 0 0 1px rgba(179,137,31,.4);
+  }
+
+  .note-card::before{
+    content:"";
+    position:absolute;
+    inset:8px;
+    border:1.5px solid var(--brass);
+    border-radius:calc(var(--radius) - 6px);
+    pointer-events:none;
+    opacity:.55;
+  }
+
+  .seal-badge{
+    position:relative;
+    width:134px;
+    height:134px;
+    margin:0 auto 14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.2));
+  }
+
+  .seal-rings{
+    position:absolute;
+    inset:0;
+  }
+
+  .seal-ring-fill{ fill:url(#coinSheen); stroke:var(--brass); stroke-width:1.8; }
+  .seal-ring-inner{ fill:none; stroke:var(--brass); stroke-width:1; stroke-dasharray:1.6 3.4; opacity:.75; }
+
+  .seal-text{
+    position:relative;
+    z-index:1;
+    width:88px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    text-align:center;
+    font-family:'Reem Kufi', sans-serif;
+  }
+
+  .seal-text .line{
+    font-size:12px;
+    line-height:1.35;
+    color:var(--text);
+    letter-spacing:.2px;
+  }
+
+  .seal-text .line strong{
+    color:var(--oxblood);
+    font-weight:700;
+  }
+
+  .seal-text .ornament{
+    font-size:9px;
+    color:var(--brass);
+    line-height:1;
+  }
+
+  p.subtitle{
+    text-align:center;
+    margin:0 0 14px;
+    font-size:11.5px;
+    color:var(--text-muted);
+    letter-spacing:.4px;
+  }
+
+  .divider{
+    height:2px;
+    margin:16px 0;
+    background:repeating-linear-gradient(90deg, var(--brass) 0 6px, transparent 6px 11px);
+    opacity:.55;
+  }
+
+  .divider.dotted{
+    height:3px;
+    background:repeating-linear-gradient(90deg, var(--brass) 0 2.4px, transparent 2.4px 8px);
+    opacity:.5;
+  }
+
+  .field-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+
+  .field-label{
+    flex:0 0 auto;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--text);
+    min-width:64px;
+  }
+
+  .field-input{
+    flex:1 1 100px;
+    min-width:0;
+    font-family:'JetBrains Mono', monospace;
+    font-size:16px;
+    font-weight:600;
+    color:var(--text);
+    background:#fff;
+    border:1.5px solid var(--parchment-dim);
+    border-radius:10px;
+    padding:11px 12px;
+    text-align:left;
+    direction:ltr;
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+
+  .field-input:focus{
+    border-color:var(--brass);
+    box-shadow:0 0 0 3px rgba(179,137,31,.18);
+  }
+
+  .field-select{
+    flex:1 1 118px;
+    min-width:0;
+    font-family:'Tajawal', sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--text);
+    background:#fff;
+    border:1.5px solid var(--parchment-dim);
+    border-radius:10px;
+    padding:11px 8px;
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+
+  .field-select:focus{
+    border-color:var(--brass);
+    box-shadow:0 0 0 3px rgba(179,137,31,.18);
+  }
+
+  .field-suffix{
+    font-size:12px;
+    color:var(--text-muted);
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  .hint{
+    margin:7px 2px 0;
+    font-size:11.5px;
+    color:var(--text-muted);
+  }
+
+  .converter{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .results{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .result-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#fff;
+    border:1.5px solid var(--parchment-dim);
+    border-radius:10px;
+    padding:12px 14px;
+  }
+
+  .result-label{
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--text);
+  }
+
+  .result-value{
+    font-family:'JetBrains Mono', monospace;
+    font-size:17px;
+    font-weight:700;
+    color:var(--oxblood);
+    direction:ltr;
+    transition:opacity .12s ease;
+  }
+
+  .result-row.usd .result-value{ color:var(--oxblood); }
+  .result-row.qar .result-value{ color:var(--ink); }
+
+  .result-value.pulse{
+    animation:tick .35s ease;
+  }
+
+  @keyframes tick{
+    0%{ opacity:.35; transform:translateY(-2px); }
+    100%{ opacity:1; transform:translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .result-value.pulse{ animation:none; }
+  }
+
+  .footnote{
+    text-align:center;
+    margin-top:16px;
+    font-size:10.5px;
+    color:var(--text-muted);
+    letter-spacing:.3px;
+  }
+</style>
+</head>
+<body>
+
+<main class="note-card">
+
+  <div class="seal-badge">
+    <svg class="seal-rings" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <radialGradient id="coinSheen" cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#FBF6E7"/>
+          <stop offset="100%" stop-color="#E7DEC3"/>
+        </radialGradient>
+      </defs>
+      <circle class="seal-ring-fill" cx="50" cy="50" r="47"/>
+      <circle class="seal-ring-inner" cx="50" cy="50" r="41"/>
+    </svg>
+    <div class="seal-text" aria-hidden="true">
+      <span class="line">انسى العناء</span>
+      <span class="ornament">✦</span>
+      <span class="line">واحسب مع <strong>ضياء</strong></span>
+    </div>
+  </div>
+  <p class="subtitle">محول الليرة السورية — قديم · جديد · دولار · ريال قطري</p>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <form class="converter" autocomplete="off" onsubmit="return false;">
+    <div class="field-row">
+      <label class="field-label" for="price">السعر</label>
+      <input class="field-input" id="price" type="text" inputmode="decimal" value="0">
+      <select class="field-select" id="currencyType">
+        <option value="old" selected>عملة قديمة</option>
+        <option value="new">عملة جديدة</option>
+      </select>
+    </div>
+    <p class="hint">إذا اخترت "عملة جديدة": ١ ليرة جديدة = ١٠٠ ليرة قديمة</p>
+
+    <div class="field-row">
+      <label class="field-label" for="rate">سعر الصرف</label>
+      <input class="field-input" id="rate" type="text" inputmode="decimal" value="13,000">
+      <span class="field-suffix">ل.س قديمة / $</span>
+    </div>
+  </form>
+
+  <div class="divider dotted" aria-hidden="true"></div>
+
+  <div class="results">
+    <div class="result-row usd">
+      <span class="result-label">الناتج بالدولار</span>
+      <span class="result-value" id="usdResult">$ 0.00</span>
+    </div>
+    <div class="result-row qar">
+      <span class="result-label">بالريال القطري</span>
+      <span class="result-value" id="qarResult">0.00 ر.ق</span>
+    </div>
+  </div>
+
+  <p class="footnote">سعر الصرف افتراضي — عدّله حسب سعر السوق</p>
+
+</main>
+
+<script>
+  const priceInput = document.getElementById('price');
+  const rateInput = document.getElementById('rate');
+  const typeSelect = document.getElementById('currencyType');
+  const usdResult = document.getElementById('usdResult');
+  const qarResult = document.getElementById('qarResult');
+
+  function parseNum(str){
+    const n = parseFloat(String(str).replace(/,/g, ''));
+    return isNaN(n) ? 0 : n;
+  }
+
+  function formatPlain(num, decimals){
+    return num.toLocaleString('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  }
+
+  function formatInteger(num){
+    return Math.round(num).toLocaleString('en-US');
+  }
+
+  function pulse(el){
+    el.classList.remove('pulse');
+    void el.offsetWidth;
+    el.classList.add('pulse');
+  }
+
+  function recalc(){
+    const price = parseNum(priceInput.value);
+    const rate = parseNum(rateInput.value) || 1;
+    const isNew = typeSelect.value === 'new';
+
+    const oldEquivalent = isNew ? price * 100 : price;
+    const usd = oldEquivalent / rate;
+    const qar = usd * 3.65;
+
+    usdResult.textContent = '$ ' + formatPlain(usd, 2);
+    qarResult.textContent = formatPlain(qar, 2) + ' ر.ق';
+    pulse(usdResult);
+    pulse(qarResult);
+  }
+
+  function formatFieldOnBlur(input){
+    const n = parseNum(input.value);
+    input.value = formatInteger(n);
+  }
+
+  [priceInput, rateInput].forEach(input => {
+    input.addEventListener('input', recalc);
+    input.addEventListener('focus', () => {
+      const n = parseNum(input.value);
+      input.value = n === 0 ? '' : String(n);
+    });
+    input.addEventListener('blur', () => formatFieldOnBlur(input));
+  });
+
+  typeSelect.addEventListener('change', recalc);
+
+  formatFieldOnBlur(priceInput);
+  recalc();
+</script>
+
+</body>
+</html>
